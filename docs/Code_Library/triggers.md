@@ -1051,7 +1051,16 @@ Runs unit tests for the daycare system, including incense.
 ```
 
 **i** or **incense** *(number)*
-: The incense ID to test. 
+: The incense ID to test:
+- `0`: No incense
+- `1`: Apex Incense
+- `2`: King's Incense
+- `3`: Queen's Incense
+- `4`: Echo Incense
+- `5`: Paternal Incense
+- `6`: Maternal Incense
+- `7`: Heirloom Incense
+- `8`: Sparkling Incense
 
 **Default**: The currently active incense
 

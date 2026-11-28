@@ -447,6 +447,100 @@ Value is the battle ID of the last battle the player participated in regardless 
 battled
 ```
 
+## Player Statistics Conditions
+
+```js
+[stat][detail][type]
+```
+
+**stat***(number) 
+: The stat category, like `1` for steps taken
+
+**detail***(string)
+: An optional sub-category, like `on foot`. Default: `all`
+
+**type***(number)
+: The region type, like `1` for "since last reset"
+
+### Examples
+```json
+// stat[1] = steps taken
+if stat[1] > 3000
+  msg(More than 3000 steps on foot, on ice, while cycling, and while surfing!)
+//
+// on foot vs others
+else if stat[1][on foot] > 1000
+  msg(More than 1000 steps on foot alone!)
+//
+// 2 = region all-time (persists between region resets)
+else if stat[1][on foot][2] > 1000
+  msg(You don't have 1000 steps since the last region reset, but you do have over 1000 steps in this region for all-time!)
+//
+// all = every mode (could also just leave blank)
+else if stat[1][all][2] > 3000
+  msg(For all modes and for all time in this region, you have more than 3000 steps!)
+//
+// 3 = global
+else if stat[1][][3] > 3000
+  msg(Welcome to the region, veteran player!)
+//
+// must be brand new to Pokengine
+else
+  msg(You're new around here, aren't you?)
+```
+
+### Stat Categories and Details
+| Number | Description                                                                                                                                                                                                                             | Details (`all` = sum all details)                                                                                                    |
+|--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
+| 1      | Steps taken                                                                                                                                                                                                                             | `on foot`, `on ice`, `while cycling`, `while surfing`                                                                                |
+| 2      | Balls thrown                                                                                                                                                                                                                            | The ball UID, like `06xa6ohm`                                                                                                        |
+| 3      | Pokémon caught                                                                                                                                                                                                                          | The mon species UID, like `00u5ms22`                                                                                                 |
+| 4      | Pokémon evolved                                                                                                                                                                                                                         | The mon species UID                                                                                                                  |
+| 5      | Pokémon hatched                                                                                                                                                                                                                         | The mon species UID                                                                                                                  |
+| 6      | Pokémon gifted                                                                                                                                                                                                                          | The mon species UID                                                                                                                  |
+| 7      | Pokémon traded from an NPC                                                                                                                                                                                                              | The mon species UID                                                                                                                  |
+| 8      | Pokémon traded from a player                                                                                                                                                                                                            | The mon species UID                                                                                                                  |
+| 9      | Pokémon bought from the Auction                                                                                                                                                                                                         | The mon species UID, or `egg`                                                                                                        |
+| 10     | Pokémon bought from the shop                                                                                                                                                                                                            | The mon species UID, or `egg`                                                                                                        |
+| 11     | First Pokémon of the region                                                                                                                                                                                                             | The mon species UID                                                                                                                  |
+| 12     | (do not use)                                                                                                                                                                                                                            | --                                                                                                                                   |
+| 13     | Shiny Pokémon caught                                                                                                                                                                                                                    | The mon species UID                                                                                                                  |
+| 14     | Golden Pokémon caught                                                                                                                                                                                                                   | The mon species UID                                                                                                                  |
+| 15     | Shiny Pokémon hatched                                                                                                                                                                                                                   | The mon species UID                                                                                                                  |
+| 16     | Golden Pokémon hatched                                                                                                                                                                                                                  | The mon species UID                                                                                                                  |
+| 17     | Shiny Pokémon starter                                                                                                                                                                                                                   | The mon species UID                                                                                                                  |
+| 18     | Golden Pokémon starter                                                                                                                                                                                                                  | The mon species UID                                                                                                                  |
+| 19     | (unused)                                                                                                                                                                                                                                | --                                                                                                                                   |
+| 20     | Lottery plays                                                                                                                                                                                                                           | `mode`, like `daily` or `weekly`                                                                                                     |
+| 20     | Lottery wins                                                                                                                                                                                                                            | `mode;matches`, where `matches` is number of digits matched (2, 3, 4, or 5)                                                          |
+| 21     | Eggs from Daycare                                                                                                                                                                                                                       | Incense ID that was used. See [`&dctest`](<https://pokengine.readthedocs.io/en/latest/Code_Library/triggers/#daycare-test>) for IDs. |
+| 22     | Player trade partners                                                                                                                                                                                                                   | The ID of the player, like `1995` for Kyledove                                                                                       |
+| 23     | Pokémon that were traded away to other players                                                                                                                                                                                          | The mon species UID                                                                                                                  |
+| 24     | Pokémon that were traded away to NPCs                                                                                                                                                                                                   | The mon species UID                                                                                                                  |
+| 25     | Wild grass battles (non-Elite)                                                                                                                                                                                                          | `uid;result` where `uid` is the mon species UID and `result` is (0) unknown (1) escaped (2) draw (3) won (4) lost                    |
+| 26     | Wild cave battles                                                                                                                                                                                                                       | `uid;result`                                                                                                                         |
+| 27     | Wild fishing battles                                                                                                                                                                                                                    | `uid;result`                                                                                                                         |
+| 28     | Wild surfing battles                                                                                                                                                                                                                    | `uid;result`                                                                                                                         |
+| 29     | Other wild battles, such as static encounters                                                                                                                                                                                           | `uid;result`                                                                                                                         |
+| 30     | Battles against NPCs                                                                                                                                                                                                                    | `uid;result` where `uid` is the trainer's skin UID                                                                                   |
+| 31     | "Elite" battles ([`noexp`](<https://pokengine.readthedocs.io/en/latest/Code_Library/battle-properties/#no-experience-points>) or [`noitems`](<https://pokengine.readthedocs.io/en/latest/Code_Library/battle-properties/#no-item-use>)) | `uid;result` where `uid` is either the trainer's skin UID or the mon species UID                                                     |
+| 32 | PvP battles                                                                                                                                                                                                                             | `uid;result` where `uid` is the player's ID |
+| 33 | Fishing attempts                                                                                                                                                                                                                        | `rodUID;mapUID;result`, where `result` is (0) "you cannot fish here" (1) hooked mon (2) hooked item (3) "Not even a nibble" (4) too late (5) too early |
+| 34 | Initiated transportation                                                                                                                                                                                                                | `code`, which is (1) bike (2) Surf (3) Fly |
+| 35 | Number of region resets                                                                                                                                                                                                                 | |
+| 36 | Pokémon sold at Auction                                                                                                                                                                                                                 | The mon species UID |
+| 37 | Highest sale on the Auction in PPP                                                                                                                                                                                                      | |
+| 38 | Highest purchase on the Auction in PPP | | 
+| 39 | Highest purchase in the Shop in PPP | | 
+
+
+!!! warning "When do stats update?"
+    
+    Stats conditionals only update during a map update. It would cause lag if the jCoad conditional updated every single step. The rule of thumb is you can count on stats being "correct" when:
+      - The map loads
+      - After a battle
+      - When running the `&update` trigger
+
 ## Other Conditions
 
 ### Starter
