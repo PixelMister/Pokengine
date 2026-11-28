@@ -4,17 +4,6 @@
 
 ---
 
-## Cheat Sheet
-
-| Thing                       | Consequence                                                                                                                                                                                                                                                                                                             |
-|-----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `var[lightmask_daynight]=1` | Uses the lightmask day/night system instead of the tint-based day/night system.                                                                                                                                                                                                                                         |
-| `sprite(file,lm_overlay)`   | Causes the sprite to render on the lightmask layer as a cuttable object. See [depth](<https://pokengine.readthedocs.io/en/latest/Using_This_Guide/understanding-datatypes/#depth>).                                                                                                                                     |
-| `sprite(file,lm)`           | Causes the sprite cut on the lightmask layer (but does not allow it to render). See [depth](<https://pokengine.readthedocs.io/en/latest/Using_This_Guide/understanding-datatypes/#depth>). <br/><br/>Also works with [animations](<https://pokengine.readthedocs.io/en/latest/Using_This_Guide/understanding-definitions/>). |
-| `sprite(file,hud)`          | Causes the sprite render above the lightmask layer. See [depth](<https://pokengine.readthedocs.io/en/latest/Using_This_Guide/understanding-datatypes/#depth>).                                                                                                                                                          |
-
----
-
 ## Basic Examples
 
 ### Overlay
@@ -43,6 +32,15 @@ Not ready to commit? Want to see how it looks at various times throughout the da
 &testdn
 ```
 This toggles the day/night system tester on or off.
+
+### Windows
+Players can walk in front of "windows" and obstruct the lightmask hole. This only requires the window to use `.color()`:
+```json
+%random%=sprite(186753/romanti-window-rounded,bottom)
+%random%.color()
+```
+
+![A player standing in front of a lit-up Poke Center, blocking the light from the lightmask hole.](./assets/lm-windows.png)
 
 ---
 
