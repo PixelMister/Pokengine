@@ -453,13 +453,13 @@ battled
 [stat][detail][type]
 ```
 
-**stat***(number) 
+**stat***(number)*
 : The stat category, like `1` for steps taken
 
-**detail***(string)
+**detail***(string)*
 : An optional sub-category, like `on foot`. Default: `all`
 
-**type***(number)
+**type***(number)*
 : The region type, like `1` for "since last reset"
 
 ### Examples
@@ -533,13 +533,15 @@ else
 | 38 | Highest purchase on the Auction in PPP | | 
 | 39 | Highest purchase in the Shop in PPP | | 
 
+### Region Types
+
+ - `1` means "since the last region reset"
+ - `2` means "in this region for all time" (persists between resets)
+ - `3` means "globally" (among all regions)
 
 !!! warning "When do stats update?"
     
-    Stats conditionals only update during a map update. It would cause lag if the jCoad conditional updated every single step. The rule of thumb is you can count on stats being "correct" when:
-      - The map loads
-      - After a battle
-      - When running the `&update` trigger
+    Stats conditionals only update during a map update. It would cause lag if the jCoad conditional updated every single step. The rule of thumb is you can count on stats being "correct" when (1) the map loads, (2) after a battle, and (3) when running the `&update` trigger.
 
 ## Other Conditions
 
