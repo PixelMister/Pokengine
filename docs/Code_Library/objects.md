@@ -372,6 +372,26 @@ For any horizontal distance, the path first moves over, then over and up, and th
 
 ![alt text](assets/rock-climb-schematic.png)
 
+**Two-tile example**
+
+A single tile can serve as both an "up" and "down" climb:
+```json
+---------- target ground
+========== climbable tiles
+---------- player
+```
+
+In this case, the middle climbable tiles should have the following jCoad:
+```json
+rockclimb(0,-2) // up
+rockclimb(0,2)  // down
+```
+(The code selects which one to use based on context.) 
+
+!!! warning "Number of Tiles"
+
+    Climbable tiles can only be used across 2 or more tiles. Players cannot climb a single space ahead of them!
+
 ---
 
 ## Overworld Actions or Effects
